@@ -206,9 +206,9 @@ My personal portfolio — where these projects, and whatever I ship next, live i
 <!--START_SECTION:activity-->
 - ❗ Closed issue [#19](https://github.com/BakulBd/OpenKey/issues/19) in [BakulBd/OpenKey](https://github.com/BakulBd/OpenKey) &nbsp;·&nbsp; <sub>3d ago</sub>
 - 🔨 Pushed 0 commits to [BakulBd/OpenKey](https://github.com/BakulBd/OpenKey) &nbsp;·&nbsp; <sub>6d ago</sub>
-- ⭐ Starred [BakulBd/OpenKey](https://github.com/BakulBd/OpenKey) &nbsp;·&nbsp; <sub>5d ago</sub>
-- 🔀 Closed PR [#15](undefined) in [BakulBd/OpenKey](https://github.com/BakulBd/OpenKey) &nbsp;·&nbsp; <sub>8d ago</sub>
-- 🔨 Pushed 0 commits to [BakulBd/BakulAhmed](https://github.com/BakulBd/BakulAhmed) &nbsp;·&nbsp; <sub>28d ago</sub>
+- ⭐ Starred [BakulBd/OpenKey](https://github.com/BakulBd/OpenKey) &nbsp;·&nbsp; <sub>6d ago</sub>
+- 🔀 Closed PR [#15](undefined) in [BakulBd/OpenKey](https://github.com/BakulBd/OpenKey) &nbsp;·&nbsp; <sub>9d ago</sub>
+- 🔨 Pushed 0 commits to [BakulBd/BakulAhmed](https://github.com/BakulBd/BakulAhmed) &nbsp;·&nbsp; <sub>29d ago</sub>
 <!--END_SECTION:activity-->
 <sub>⚙️ Auto-refreshed every 6 hours by <a href="./.github/workflows/update-activity.yml">GitHub Actions</a>.</sub>
 
