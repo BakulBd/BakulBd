@@ -204,11 +204,11 @@ My personal portfolio — where these projects, and whatever I ship next, live i
 
 ## 📌 Recent Activity
 <!--START_SECTION:activity-->
-- 🔨 Pushed 0 commits to [BakulBd/ludo](https://github.com/BakulBd/ludo) &nbsp;·&nbsp; <sub>17h ago</sub>
-- 🔀 Closed PR [#21](undefined) in [BakulBd/OpenKey](https://github.com/BakulBd/OpenKey) &nbsp;·&nbsp; <sub>12h ago</sub>
+- 🔨 Pushed 0 commits to [BakulBd/OpenKey](https://github.com/BakulBd/OpenKey) &nbsp;·&nbsp; <sub>20h ago</sub>
+- 🔨 Pushed 0 commits to [BakulBd/ludo](https://github.com/BakulBd/ludo) &nbsp;·&nbsp; <sub>1d ago</sub>
+- 🔀 Closed PR [#21](undefined) in [BakulBd/OpenKey](https://github.com/BakulBd/OpenKey) &nbsp;·&nbsp; <sub>19h ago</sub>
 - 🌿 Opened branch `main` in [BakulBd/ludo](https://github.com/BakulBd/ludo) &nbsp;·&nbsp; <sub>1d ago</sub>
 - 🔨 Pushed 0 commits to [BakulBd/kernelx](https://github.com/BakulBd/kernelx) &nbsp;·&nbsp; <sub>2d ago</sub>
-- ❗ Closed issue [#19](https://github.com/BakulBd/OpenKey/issues/19) in [BakulBd/OpenKey](https://github.com/BakulBd/OpenKey) &nbsp;·&nbsp; <sub>5d ago</sub>
 <!--END_SECTION:activity-->
 <sub>⚙️ Auto-refreshed every 6 hours by <a href="./.github/workflows/update-activity.yml">GitHub Actions</a>.</sub>
 
