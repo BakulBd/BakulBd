@@ -205,9 +205,9 @@ My personal portfolio — where these projects, and whatever I ship next, live i
 ## 📌 Recent Activity
 <!--START_SECTION:activity-->
 - 🔨 Pushed 0 commits to [BakulBd/ludo](https://github.com/BakulBd/ludo) &nbsp;·&nbsp; <sub>1d ago</sub>
-- 🔨 Pushed 0 commits to [BakulBd/BakulAhmed](https://github.com/BakulBd/BakulAhmed) &nbsp;·&nbsp; <sub>1d ago</sub>
+- 🔨 Pushed 0 commits to [BakulBd/BakulAhmed](https://github.com/BakulBd/BakulAhmed) &nbsp;·&nbsp; <sub>2d ago</sub>
 - 🔨 Pushed 0 commits to [BakulBd/ChessScan](https://github.com/BakulBd/ChessScan) &nbsp;·&nbsp; <sub>1d ago</sub>
-- ❗ Closed issue [#20](https://github.com/BakulBd/OpenKey/issues/20) in [BakulBd/OpenKey](https://github.com/BakulBd/OpenKey) &nbsp;·&nbsp; <sub>12h ago</sub>
+- ❗ Closed issue [#20](https://github.com/BakulBd/OpenKey/issues/20) in [BakulBd/OpenKey](https://github.com/BakulBd/OpenKey) &nbsp;·&nbsp; <sub>20h ago</sub>
 - 🌿 Opened branch `main` in [BakulBd/ChessScan](https://github.com/BakulBd/ChessScan) &nbsp;·&nbsp; <sub>1d ago</sub>
 <!--END_SECTION:activity-->
 <sub>⚙️ Auto-refreshed every 6 hours by <a href="./.github/workflows/update-activity.yml">GitHub Actions</a>.</sub>
