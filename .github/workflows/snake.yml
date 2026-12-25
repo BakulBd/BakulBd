@@ -11,6 +11,9 @@ on:
 permissions:
   contents: write
 
+concurrency:
+  group: snake
+
 jobs:
   generate:
     runs-on: ubuntu-latest

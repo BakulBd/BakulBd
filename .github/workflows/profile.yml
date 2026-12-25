@@ -1,0 +1,49 @@
+name: Refresh profile
+
+on:
+  schedule:
+    - cron: "40 1 * * *"
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths:
+      - "scripts/**"
+      - "tests/**"
+      - ".github/workflows/profile.yml"
+
+permissions:
+  contents: write
+
+concurrency:
+  group: profile
+
+jobs:
+  refresh:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v7
+
+      - name: Test
+        run: node --test tests/profile.test.mjs
+
+      - name: Refresh stats, posts and activity
+        id: refresh
+        run: node scripts/profile.mjs
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+
+      # A failed source keeps its old content, so commit whatever did refresh.
+      - name: Commit if changed
+        if: success() || steps.refresh.outcome == 'failure'
+        run: |
+          git add README.md assets/stats-*.svg
+          if git diff --cached --quiet; then
+            echo "Nothing new."
+            exit 0
+          fi
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git commit -m "chore: refresh profile"
+          git pull --rebase origin main
+          git push
