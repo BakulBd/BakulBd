@@ -7,6 +7,7 @@ on:
   push:
     branches: [main]
     paths:
+      - "README.md"
       - "scripts/**"
       - "tests/**"
       - ".github/workflows/profile.yml"
@@ -23,19 +24,24 @@ jobs:
     timeout-minutes: 10
     steps:
       - uses: actions/checkout@v7
+        with:
+          fetch-depth: 0
 
       - name: Test
         run: node --test tests/profile.test.mjs
 
-      - name: Refresh stats, posts and activity
+      - name: Refresh stats and posts
         id: refresh
-        run: node scripts/profile.mjs
+        run: |
+          node scripts/profile.mjs && code=0 || code=$?
+          echo "code=$code" >> "$GITHUB_OUTPUT"
+          exit $code
         env:
           GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
 
-      # A failed source keeps its old content, so commit whatever did refresh.
+      # Exit code 3 means a source was down. It keeps its old content, so commit what did refresh.
       - name: Commit if changed
-        if: success() || steps.refresh.outcome == 'failure'
+        if: success() || (failure() && steps.refresh.outputs.code == '3')
         run: |
           git add README.md assets/stats-*.svg
           if git diff --cached --quiet; then

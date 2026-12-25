@@ -35,7 +35,7 @@ text{font-family:-apple-system,BlinkMacSystemFont,'Segoe UI','Noto Sans',Helveti
 <path d="M.5 12A11.5 11.5 0 0 1 12 .5h372A11.5 11.5 0 0 1 395.5 12v26H.5z" fill="#141a30"/>
 <circle cx="20" cy="19" r="5" fill="#ff6b6b"/><circle cx="37" cy="19" r="5" fill="#f7b955"/><circle cx="54" cy="19" r="5" fill="#3ddc97"/>
 <text class="m" x="78" y="25" fill="#7f8ab0">steer.ts</text>
-<g class="in" style="animation-delay:.1s"><rect x="1" y="54" width="394" height="78" fill="#12352f"/>
+<g><rect x="1" y="54" width="394" height="78" fill="#12352f"/>
 <text class="m" x="18" y="76" xml:space="preserve"><tspan fill="#7ee2b8">+ </tspan><tspan fill="#b7a6ff">const</tspan><tspan fill="#d5dcf5"> next = predict(input);</tspan></text>
 <text class="m" x="18" y="99" xml:space="preserve"><tspan fill="#7ee2b8">+ </tspan><tspan fill="#b7a6ff">if</tspan><tspan fill="#d5dcf5"> (server.differs(next))</tspan></text>
 <text class="m" x="18" y="122" xml:space="preserve"><tspan fill="#7ee2b8">+ </tspan><tspan fill="#d5dcf5">  reconcile(next);</tspan></text></g>

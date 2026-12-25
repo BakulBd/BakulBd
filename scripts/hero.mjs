@@ -54,7 +54,7 @@ text{font-family:${SANS}}
 <path d="M.5 12A11.5 11.5 0 0 1 12 .5h372A11.5 11.5 0 0 1 395.5 12v26H.5z" fill="${c.bar}"/>
 <circle cx="20" cy="19" r="5" fill="#ff6b6b"/><circle cx="37" cy="19" r="5" fill="#f7b955"/><circle cx="54" cy="19" r="5" fill="#3ddc97"/>
 <text class="m" x="78" y="25" fill="${c.mute}">steer.ts</text>
-<g class="in" style="animation-delay:.1s"><rect x="1" y="54" width="394" height="78" fill="${c.add}"/>
+<g><rect x="1" y="54" width="394" height="78" fill="${c.add}"/>
 <text class="m" x="18" y="76" xml:space="preserve"><tspan fill="${c.addInk}">+ </tspan><tspan fill="${c.key}">const</tspan><tspan fill="${c.code}"> next = predict(input);</tspan></text>
 <text class="m" x="18" y="99" xml:space="preserve"><tspan fill="${c.addInk}">+ </tspan><tspan fill="${c.key}">if</tspan><tspan fill="${c.code}"> (server.differs(next))</tspan></text>
 <text class="m" x="18" y="122" xml:space="preserve"><tspan fill="${c.addInk}">+ </tspan><tspan fill="${c.code}">  reconcile(next);</tspan></text></g>

@@ -1,4 +1,4 @@
-// Refreshes the live parts of the profile: the stats card, latest posts and recent activity.
+// Refreshes the live parts of the profile: the stats card and latest posts.
 // Usage: GITHUB_TOKEN=... node scripts/profile.mjs
 import { readFileSync, writeFileSync } from 'node:fs';
 import { pathToFileURL } from 'node:url';
@@ -32,48 +32,49 @@ export function replaceSection(markdown, name, body) {
 export function languageShares(totals) {
   const sums = Object.fromEntries(Object.keys(LANGUAGES).map((k) => [k, 0]));
   for (const [name, bytes] of Object.entries(totals)) {
-    if (!SKIP_LANGUAGES.has(name)) sums[name in LANGUAGES ? name : 'Other'] += bytes;
+    if (!SKIP_LANGUAGES.has(name)) sums[Object.hasOwn(LANGUAGES, name) ? name : 'Other'] += bytes;
   }
   const all = Object.values(sums).reduce((a, b) => a + b, 0);
   if (!all) throw new Error('No language data');
-  return Object.entries(sums).filter(([, n]) => n > 0).map(([name, n]) => ({ name, share: (100 * n) / all }));
+  return Object.entries(sums).filter(([, n]) => n > 0).map(([name, n]) => ({ name, share: (100 * n) / all }))
+    .sort((a, b) => (a.name === 'Other') - (b.name === 'Other') || b.share - a.share);
+}
+
+function decodeXml(text) {
+  const cdata = text.match(/^<!\[CDATA\[([\s\S]*)\]\]>$/);
+  if (cdata) return cdata[1];
+  const named = { lt: '<', gt: '>', quot: '"', apos: "'", amp: '&' };
+  return text.replace(/&(?:#x([0-9a-f]+)|#(\d+)|(lt|gt|quot|apos|amp));/gi, (_, hex, dec, name) =>
+    name ? named[name.toLowerCase()] : String.fromCodePoint(hex ? parseInt(hex, 16) : Number(dec)));
 }
 
 export function parseFeed(xml, limit = 3) {
-  const decode = (s) => s.replace(/^<!\[CDATA\[|\]\]>$/g, '')
-    .replace(/&lt;/g, '<').replace(/&gt;/g, '>').replace(/&quot;/g, '"').replace(/&#39;|&apos;/g, "'").replace(/&amp;/g, '&');
-  return [...xml.matchAll(/<item>([\s\S]*?)<\/item>/g)].map(([, item]) => {
-    const get = (tag) => decode((item.match(new RegExp(`<${tag}>([\\s\\S]*?)</${tag}>`)) ?? ['', ''])[1].trim());
+  if (!/<\/rss>\s*$/.test(xml)) throw new Error('feed is incomplete');
+  return [...xml.matchAll(/<item(?:\s[^>]*)?>([\s\S]*?)<\/item>/g)].map(([, item]) => {
+    const get = (tag) => decodeXml((item.match(new RegExp(`<${tag}(?:\\s[^>]*)?>([\\s\\S]*?)</${tag}>`)) ?? ['', ''])[1].trim());
     return { title: get('title'), link: get('link'), date: new Date(get('pubDate')) };
-  }).filter((p) => p.title && /^https:\/\/www\.bakul\.tech\/[\w/-]+$/.test(p.link) && !Number.isNaN(+p.date))
+  }).filter((p) => p.title && /^https:\/\/www\.bakul\.tech\/[\w./-]+$/.test(p.link) && !Number.isNaN(+p.date))
     .sort((a, b) => b.date - a.date).slice(0, limit);
 }
 
 const day = (d) => new Date(d).toLocaleDateString('en-GB', { day: 'numeric', month: 'short', year: 'numeric', timeZone: 'Asia/Dhaka' });
 
-// Dates are absolute, so the README changes only when there is something new to show.
-export function activityLines(events, limit = 5) {
-  const seen = new Set();
-  const lines = [];
-  const sorted = [...events].sort((a, b) => new Date(b.created_at) - new Date(a.created_at));
-  for (const e of sorted) {
-    if (lines.length === limit) break;
-    const repo = e.repo?.name;
-    if (!repo || repo === `${USER}/${USER}`) continue;
-    const p = e.payload ?? {};
-    const link = `[${repo.startsWith(`${USER}/`) ? repo.slice(USER.length + 1) : repo}](https://github.com/${repo})`;
-    let text;
-    if (e.type === 'PushEvent') text = `Pushed to ${link}`;
-    else if (e.type === 'PullRequestEvent' && ['opened', 'merged'].includes(p.action)) {
-      text = `${p.action === 'merged' ? 'PR merged:' : 'Opened'} [#${p.number}](https://github.com/${repo}/pull/${p.number}) in ${link}`;
-    } else if (e.type === 'ReleaseEvent' && p.release?.tag_name) text = `Released ${escapeMarkdown(p.release.tag_name)} of ${link}`;
-    else if (e.type === 'CreateEvent' && p.ref_type === 'repository') text = `Created ${link}`;
-    else if (e.type === 'PublicEvent') text = `Open-sourced ${link}`;
-    if (!text || seen.has(repo)) continue;
-    seen.add(repo);
-    lines.push(`- ${text} · ${day(e.created_at)}`);
+// Turns the raw API answers into the four tiles, and refuses partial answers.
+export function statTiles({ graph, merged, repoCount }) {
+  const calendar = graph.data?.user?.contributionsCollection?.contributionCalendar;
+  const days = calendar?.weeks?.flatMap((w) => w.contributionDays) ?? [];
+  const count = (v) => Number.isSafeInteger(v) && v >= 0;
+  if (graph.errors?.length || !count(calendar?.totalContributions) || !days.length || !days.every((d) => count(d?.contributionCount))) {
+    throw new Error('Incomplete contribution data');
   }
-  return lines;
+  if (merged.incomplete_results !== false || !count(merged.total_count)) throw new Error('Incomplete pull request search');
+  const n = (v) => v.toLocaleString('en-US');
+  return [
+    [n(calendar.totalContributions), 'contributions, past year'],
+    [n(days.filter((d) => d.contributionCount > 0).length), 'active days, past year'],
+    [n(repoCount), 'original public repos'],
+    [n(merged.total_count), 'PRs merged elsewhere'],
+  ];
 }
 
 export function statsSvg({ tiles, languages }, mode, narrow = false) {
@@ -112,7 +113,7 @@ export function statsSvg({ tiles, languages }, mode, narrow = false) {
 <defs><clipPath id="bar"><rect x="${pad}" y="${top + 16}" width="${inner}" height="14" rx="4"/></clipPath></defs>
 <rect x=".5" y=".5" width="${W - 1}" height="${H - 1}" rx="14" fill="${c.bg}" stroke="${c.edge}"/>
 ${tile}
-<text x="${pad}" y="${top}" font-size="15" font-weight="600" fill="${c.ink}">Programming languages in my public code, by size</text>
+<text x="${pad}" y="${top}" font-size="15" font-weight="600" fill="${c.ink}">Languages in my public, non-fork repos</text>
 <g clip-path="url(#bar)">
 ${bars}
 </g>
@@ -132,7 +133,7 @@ async function api(path, init = {}) {
   const res = await fetch(`https://api.github.com/${path}`, {
     ...init,
     signal: AbortSignal.timeout(20_000),
-    headers: { accept: 'application/vnd.github+json', authorization: `Bearer ${process.env.GITHUB_TOKEN}` },
+    headers: { accept: 'application/vnd.github+json', 'content-type': 'application/json', authorization: `Bearer ${process.env.GITHUB_TOKEN}` },
   });
   if (!res.ok) throw new Error(`GitHub API ${path}: ${res.status}`);
   return res.json();
@@ -147,69 +148,56 @@ async function collectStats() {
   }
   const query = `{user(login:"${USER}"){contributionsCollection{contributionCalendar{totalContributions weeks{contributionDays{contributionCount}}}}}}`;
   const q = encodeURIComponent(`author:${USER} type:pr is:public is:merged -user:${USER}`);
-  const [graph, merged, ...perRepo] = await Promise.all([
+  const [graph, merged] = await Promise.all([
     api('graphql', { method: 'POST', body: JSON.stringify({ query }) }),
     api(`search/issues?q=${q}&per_page=1`),
-    ...repos.map((r) => api(`repos/${USER}/${r.name}/languages`)),
   ]);
-  const calendar = graph.data?.user?.contributionsCollection?.contributionCalendar;
-  if (graph.errors?.length || !calendar) throw new Error('Incomplete contribution data');
-  if (merged.incomplete_results) throw new Error('Incomplete pull request search');
-  const active = calendar.weeks.flatMap((w) => w.contributionDays).filter((d) => d.contributionCount > 0).length;
+  // Six at a time, to stay well inside GitHub's limit on simultaneous requests.
+  const perRepo = [];
+  for (let i = 0; i < repos.length; i += 6) {
+    perRepo.push(...await Promise.all(repos.slice(i, i + 6).map((r) => api(`repos/${USER}/${r.name}/languages`))));
+  }
   const totals = {};
   for (const languages of perRepo) for (const [k, n] of Object.entries(languages)) totals[k] = (totals[k] ?? 0) + n;
-  const n = (v) => v.toLocaleString('en-US');
-  return {
-    tiles: [
-      [n(calendar.totalContributions), 'contributions, past year'],
-      [n(active), 'active days, past year'],
-      [n(repos.length), 'original public repos'],
-      [n(merged.total_count), 'PRs merged elsewhere'],
-    ],
-    languages: languageShares(totals),
-  };
+  return { tiles: statTiles({ graph, merged, repoCount: repos.length }), languages: languageShares(totals) };
+}
+
+async function collectPosts() {
+  const res = await fetch(FEED, { signal: AbortSignal.timeout(20_000) });
+  if (!res.ok) throw new Error(`feed returned ${res.status}`);
+  const posts = parseFeed(await res.text());
+  if (!posts.length) throw new Error('feed has no posts');
+  return posts;
 }
 
 async function main() {
   let readme = readFileSync('README.md', 'utf8');
+  const files = [];
   let failures = 0;
-  // Each part keeps its previous content if its source is down.
-  const part = async (name, run) => {
+  // Only a source that is down may be skipped. Its section keeps the old content; any other error stops the run.
+  const source = async (name, load) => {
     try {
-      await run();
+      return await load();
     } catch (error) {
       failures++;
       console.error(`::warning::${name} not refreshed: ${error.message}`);
     }
   };
-  await Promise.all([
-    part('stats', async () => {
-      const stats = await collectStats();
-      const alt = [...stats.tiles.map((t) => t.join(' ')), ...stats.languages.map((l) => `${l.name} ${l.share.toFixed(1)}%`)].join('; ');
-      const cards = ['dark', 'light'].flatMap((mode) => [
-        [`assets/stats-${mode}.svg`, statsSvg(stats, mode)],
-        [`assets/stats-mobile-${mode}.svg`, statsSvg(stats, mode, true)],
-      ]);
-      const next = replaceSection(readme, 'stats', themedPicture('stats', alt));
-      for (const [file, svg] of cards) writeFileSync(file, svg);
-      readme = next;
-    }),
-    part('posts', async () => {
-      const res = await fetch(FEED, { signal: AbortSignal.timeout(20_000) });
-      if (!res.ok) throw new Error(`feed returned ${res.status}`);
-      const posts = parseFeed(await res.text());
-      if (!posts.length) throw new Error('feed has no posts');
-      readme = replaceSection(readme, 'posts', posts.map((p) => `- [${escapeMarkdown(p.title)}](${p.link}) · ${day(p.date)}`).join('\n'));
-    }),
-    part('activity', async () => {
-      const lines = activityLines(await api(`users/${USER}/events/public?per_page=100`));
-      if (!lines.length) throw new Error('no recent public events');
-      readme = replaceSection(readme, 'activity', lines.join('\n'));
-    }),
-  ]);
-  writeFileSync('README.md', readme);
-  // The workflow still commits the parts that worked, then shows as failed.
-  if (failures) process.exitCode = 1;
+  const [stats, posts] = await Promise.all([source('stats', collectStats), source('posts', collectPosts)]);
+  if (stats) {
+    const alt = [...stats.tiles.map((t) => t.join(' ')), ...stats.languages.map((l) => `${l.name} ${l.share.toFixed(1)}%`)].join('; ');
+    readme = replaceSection(readme, 'stats', themedPicture('stats', alt));
+    for (const mode of ['dark', 'light']) {
+      files.push([`assets/stats-${mode}.svg`, statsSvg(stats, mode)], [`assets/stats-mobile-${mode}.svg`, statsSvg(stats, mode, true)]);
+    }
+  }
+  if (posts) {
+    readme = replaceSection(readme, 'posts', posts.map((p) => `- [${escapeMarkdown(p.title)}](${p.link}) · ${day(p.date)}`).join('\n'));
+  }
+  // Everything is ready before the first write. A failed write stops here, and the workflow commits nothing.
+  for (const [file, content] of [...files, ['README.md', readme]]) writeFileSync(file, content);
+  // 3 means a source was down: the workflow commits the parts that worked, then shows as failed.
+  if (failures) process.exitCode = 3;
 }
 
 if (process.argv[1] && import.meta.url === pathToFileURL(process.argv[1]).href) await main();
