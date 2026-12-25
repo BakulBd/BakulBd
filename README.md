@@ -204,11 +204,11 @@ My personal portfolio — where these projects, and whatever I ship next, live i
 
 ## 📌 Recent Activity
 <!--START_SECTION:activity-->
-- 🔨 Pushed 0 commits to [BakulBd/OpenKey](https://github.com/BakulBd/OpenKey) &nbsp;·&nbsp; <sub>1d ago</sub>
-- 🔨 Pushed 0 commits to [BakulBd/ludo](https://github.com/BakulBd/ludo) &nbsp;·&nbsp; <sub>2d ago</sub>
-- 🌿 Opened branch `feat/redesign-and-more-keyboards` in [BakulBd/OpenKey](https://github.com/BakulBd/OpenKey) &nbsp;·&nbsp; <sub>2d ago</sub>
-- 🌿 Opened branch `next` in [BakulBd/ludo](https://github.com/BakulBd/ludo) &nbsp;·&nbsp; <sub>3d ago</sub>
-- ⭐ Starred [BakulBd/OpenKey](https://github.com/BakulBd/OpenKey) &nbsp;·&nbsp; <sub>2d ago</sub>
+- 🔀 Merged PR [#1090](undefined) in [python-rope/rope](https://github.com/python-rope/rope) &nbsp;·&nbsp; <sub>39m ago</sub>
+- 🔀 Opened PR [#2626](undefined) in [dbcli/mycli](https://github.com/dbcli/mycli) &nbsp;·&nbsp; <sub>49m ago</sub>
+- 🍴 Forked [dbcli/mycli](https://github.com/dbcli/mycli) &nbsp;·&nbsp; <sub>1h ago</sub>
+- ❗ Opened issue [#1089](https://github.com/python-rope/rope/issues/1089) in [python-rope/rope](https://github.com/python-rope/rope) &nbsp;·&nbsp; <sub>3h ago</sub>
+- 🔀 Opened PR [#679](undefined) in [pytest-dev/pytest-mock](https://github.com/pytest-dev/pytest-mock) &nbsp;·&nbsp; <sub>3h ago</sub>
 <!--END_SECTION:activity-->
 <sub>⚙️ Auto-refreshed every 6 hours by <a href="./.github/workflows/update-activity.yml">GitHub Actions</a>.</sub>
 
