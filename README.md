@@ -206,9 +206,9 @@ My personal portfolio — where these projects, and whatever I ship next, live i
 <!--START_SECTION:activity-->
 - 🔨 Pushed 0 commits to [BakulBd/OpenKey](https://github.com/BakulBd/OpenKey) &nbsp;·&nbsp; <sub>1d ago</sub>
 - 🔨 Pushed 0 commits to [BakulBd/ludo](https://github.com/BakulBd/ludo) &nbsp;·&nbsp; <sub>2d ago</sub>
-- 🌿 Opened branch `feat/redesign-and-more-keyboards` in [BakulBd/OpenKey](https://github.com/BakulBd/OpenKey) &nbsp;·&nbsp; <sub>1d ago</sub>
-- 🌿 Opened branch `next` in [BakulBd/ludo](https://github.com/BakulBd/ludo) &nbsp;·&nbsp; <sub>2d ago</sub>
-- ⭐ Starred [BakulBd/OpenKey](https://github.com/BakulBd/OpenKey) &nbsp;·&nbsp; <sub>1d ago</sub>
+- 🌿 Opened branch `feat/redesign-and-more-keyboards` in [BakulBd/OpenKey](https://github.com/BakulBd/OpenKey) &nbsp;·&nbsp; <sub>2d ago</sub>
+- 🌿 Opened branch `next` in [BakulBd/ludo](https://github.com/BakulBd/ludo) &nbsp;·&nbsp; <sub>3d ago</sub>
+- ⭐ Starred [BakulBd/OpenKey](https://github.com/BakulBd/OpenKey) &nbsp;·&nbsp; <sub>2d ago</sub>
 <!--END_SECTION:activity-->
 <sub>⚙️ Auto-refreshed every 6 hours by <a href="./.github/workflows/update-activity.yml">GitHub Actions</a>.</sub>
 
