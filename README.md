@@ -126,7 +126,7 @@ Some of my changes merged into other projects:
   <source media="(max-width: 600px) and (prefers-color-scheme: dark)" srcset="./assets/stats-mobile-dark.svg">
   <source media="(max-width: 600px)" srcset="./assets/stats-mobile-light.svg">
   <source media="(prefers-color-scheme: dark)" srcset="./assets/stats-dark.svg">
-  <img src="./assets/stats-light.svg" width="100%" alt="833 contributions, past year; 114 active days, past year; 36 original public repos; 39 PRs merged elsewhere; TypeScript 76.2%; Python 10.4%; C++ 3.5%; JavaScript 3.5%; Java 2.9%; Other 3.6%">
+  <img src="./assets/stats-light.svg" width="100%" alt="832 contributions, past year; 117 active days, past year; 36 original public repos; 39 PRs merged elsewhere; TypeScript 76.1%; Python 10.4%; C++ 3.5%; JavaScript 3.5%; Java 2.9%; Other 3.6%">
 </picture>
 <!--END_SECTION:stats-->
 
