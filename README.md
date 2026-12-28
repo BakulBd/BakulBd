@@ -121,7 +121,7 @@ Fixes of mine merged upstream:
   <source media="(max-width: 600px) and (prefers-color-scheme: dark)" srcset="./assets/stats-mobile-dark.svg">
   <source media="(max-width: 600px)" srcset="./assets/stats-mobile-light.svg">
   <source media="(prefers-color-scheme: dark)" srcset="./assets/stats-dark.svg">
-  <img src="./assets/stats-light.svg" width="100%" alt="848 contributions, past year; 118 active days, past year; 35 original public repos; 40 PRs merged elsewhere; TypeScript 75.1%; Python 11.0%; C++ 3.7%; JavaScript 3.6%; Java 3.1%; Other 3.6%">
+  <img src="./assets/stats-light.svg" width="100%" alt="877 contributions, past year; 120 active days, past year; 35 original public repos; 40 PRs merged elsewhere; TypeScript 75.2%; Python 10.9%; C++ 3.7%; JavaScript 3.6%; Java 3.0%; Other 3.6%">
 </picture>
 <!--END_SECTION:stats-->
 
