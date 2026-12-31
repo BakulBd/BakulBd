@@ -18,6 +18,17 @@ I build real-time web apps and study how developers understand, test and repair 
 
 **I'm open to internships, research collaborations and open-source work.**
 
+## Open source
+
+My [merged SHAP fix](https://github.com/shap/shap/pull/5474) restored separate explanations for each class in multiclass LightGBM models when TreeExplainer uses background data. On 2,974 Bengali examples from [MASSIVE](https://huggingface.co/datasets/AmazonScience/massive), all 53,532 reconstructed class scores matched LightGBM within `1e-5`.
+
+I also contributed merged fixes for [operator precedence in rope](https://github.com/python-rope/rope/pull/1090), [move numbering in python-chess](https://github.com/niklasf/python-chess/pull/1258) and [disabled form controls in mechanize](https://github.com/python-mechanize/mechanize/pull/115).
+
+**Open proposals using Bengali data**
+
+- [Hugging Face Datasets](https://github.com/huggingface/datasets/pull/9412) — The proposed change cut median time for a batched word count on 11,514 shuffled rows from 1.882 s to 0.174 s. Output was byte-identical. Peak memory rose by 12 MiB.
+- [EleutherAI LM Evaluation Harness](https://github.com/EleutherAI/lm-evaluation-harness/pull/5039) — When a token spans the prompt boundary, evaluation can skip part of the answer. With Qwen3’s tokenizer, the proposed fix correctly reconstructed all 2,984 deliberate splits inside Bengali words, up from 1,751.
+
 ## Featured projects
 
 ### [OpenKey](https://openkey-alpha.vercel.app)
@@ -83,13 +94,6 @@ A VS Code extension that asks learners to explain AI-generated code before mergi
 
 - **Do people understand the code AI writes for them?** [Epistemic Guard](https://github.com/BakulBd/epistemic-guard) reproduces the Explanation Gate and experiment design from [Sankaranarayanan (2026)](https://arxiv.org/abs/2602.20206). The software is built. No study data has been collected yet.
 - **How much does feature scaling matter?** On the UCI Dry Bean dataset, scaling raised mean weighted F1 from **0.724 to 0.923** for KNN and from **0.761 to 0.897** for Gaussian Naive Bayes, using repeated cross-validation and fixed settings. [Code, results and limitations](https://github.com/BakulBd/dry-bean-scaling-study)
-
-## Open source
-
-Fixes of mine merged upstream:
-
-- **[rope](https://github.com/python-rope/rope/pull/1090)**, a Python refactoring library: keep operator precedence when encapsulating augmented field assignments
-- **[mechanize](https://github.com/python-mechanize/mechanize/pull/115)**, a Python web automation library: respect disabled fieldsets when collecting form controls
 
 ## Tech stack
 
