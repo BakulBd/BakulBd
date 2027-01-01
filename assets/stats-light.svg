@@ -1,9 +1,9 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 840 247" role="img" aria-label="GitHub statistics for Bakul Ahmed" font-family="-apple-system,BlinkMacSystemFont,'Segoe UI','Noto Sans',Helvetica,Arial,sans-serif">
 <defs><clipPath id="bar"><rect x="32" y="150" width="776" height="14" rx="4"/></clipPath></defs>
 <rect x=".5" y=".5" width="839" height="246" rx="14" fill="#ffffff" stroke="#cfd6ee"/>
-<text x="32" y="62" font-size="38" font-weight="700" fill="#141a33">909</text>
+<text x="32" y="62" font-size="38" font-weight="700" fill="#141a33">926</text>
 <text x="32" y="87" font-size="15" fill="#4a5478">contributions, past year</text>
-<text x="226" y="62" font-size="38" font-weight="700" fill="#141a33">123</text>
+<text x="226" y="62" font-size="38" font-weight="700" fill="#141a33">124</text>
 <text x="226" y="87" font-size="15" fill="#4a5478">active days, past year</text>
 <text x="420" y="62" font-size="38" font-weight="700" fill="#141a33">35</text>
 <text x="420" y="87" font-size="15" fill="#4a5478">original public repos</text>
@@ -11,12 +11,12 @@
 <text x="614" y="87" font-size="15" fill="#4a5478">PRs merged elsewhere</text>
 <text x="32" y="134" font-size="15" font-weight="600" fill="#141a33">Languages in my public, non-fork repos</text>
 <g clip-path="url(#bar)">
-<rect x="32.00" y="150" width="585.78" height="14" fill="#257de0"/>
-<rect x="619.78" y="150" width="78.37" height="14" fill="#f47230"/>
-<rect x="700.16" y="150" width="26.37" height="14" fill="#f2a600"/>
-<rect x="728.52" y="150" width="26.28" height="14" fill="#00b894"/>
-<rect x="756.80" y="150" width="21.84" height="14" fill="#ee7fac"/>
-<rect x="780.64" y="150" width="27.36" height="14" fill="#8b93a7"/>
+<rect x="32.00" y="150" width="585.93" height="14" fill="#257de0"/>
+<rect x="619.93" y="150" width="78.29" height="14" fill="#f47230"/>
+<rect x="700.22" y="150" width="26.38" height="14" fill="#f2a600"/>
+<rect x="728.60" y="150" width="26.25" height="14" fill="#00b894"/>
+<rect x="756.85" y="150" width="21.82" height="14" fill="#ee7fac"/>
+<rect x="780.67" y="150" width="27.33" height="14" fill="#8b93a7"/>
 </g>
 <circle cx="38" cy="191" r="6" fill="#257de0"/>
 <text x="52" y="196" font-size="15" fill="#141a33">TypeScript <tspan fill="#4a5478">76.5%</tspan></text>
@@ -27,7 +27,7 @@
 <circle cx="38" cy="218" r="6" fill="#00b894"/>
 <text x="52" y="223" font-size="15" fill="#141a33">C++ <tspan fill="#4a5478">3.4%</tspan></text>
 <circle cx="296.6666666666667" cy="218" r="6" fill="#ee7fac"/>
-<text x="310.6666666666667" y="223" font-size="15" fill="#141a33">Java <tspan fill="#4a5478">2.9%</tspan></text>
+<text x="310.6666666666667" y="223" font-size="15" fill="#141a33">Java <tspan fill="#4a5478">2.8%</tspan></text>
 <circle cx="555.3333333333334" cy="218" r="6" fill="#8b93a7"/>
 <text x="569.3333333333334" y="223" font-size="15" fill="#141a33">Other <tspan fill="#4a5478">3.6%</tspan></text>
 </svg>
