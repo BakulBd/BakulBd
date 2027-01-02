@@ -125,7 +125,7 @@ A VS Code extension that asks learners to explain AI-generated code before mergi
   <source media="(max-width: 600px) and (prefers-color-scheme: dark)" srcset="./assets/stats-mobile-dark.svg">
   <source media="(max-width: 600px)" srcset="./assets/stats-mobile-light.svg">
   <source media="(prefers-color-scheme: dark)" srcset="./assets/stats-dark.svg">
-  <img src="./assets/stats-light.svg" width="100%" alt="926 contributions, past year; 124 active days, past year; 35 original public repos; 41 PRs merged elsewhere; TypeScript 76.5%; Python 10.2%; JavaScript 3.4%; C++ 3.4%; Java 2.8%; Other 3.6%">
+  <img src="./assets/stats-light.svg" width="100%" alt="935 contributions, past year; 124 active days, past year; 35 original public repos; 42 PRs merged elsewhere; TypeScript 76.5%; Python 10.2%; JavaScript 3.4%; C++ 3.4%; Java 2.8%; Other 3.6%">
 </picture>
 <!--END_SECTION:stats-->
 
